@@ -304,27 +304,27 @@ const imgOr=(src,fallback,cls='')=>`<img src="${src}" class="${cls}" alt="" oner
 
 /* ── 물건 ── */
 const ITEMS={
-  battery:{n:'건전지',img:'art/item_battery.webp',d:'원통형 건전지. 아직 힘이 남아 있을까? 어딘가 넣을 곳이 있을 것 같다.'},
-  bulb:{n:'꼬마전구',img:'art/item_bulb.webp',d:'끼우개에 꽂힌 꼬마전구. 필라멘트는 멀쩡하다.'},
-  compass:{n:'나침반',img:'art/item_compass.webp',d:'오래된 나침반. 바늘이 북쪽이 아니라 자꾸 이상한 쪽으로 떨린다. 근처에 자석이 있는 걸까.'},
-  coil:{n:'코일',img:'art/item_coil.webp',d:'쇠못에 구리선을 감은 코일. 전류가 흐르면 주위에 자기장이 생긴다.'},
-  flashlight:{n:'손전등',img:'art/item_flashlight.webp',d:'작은 손전등. 켜진다. 다행이다.'},
-  key_dark:{n:'녹슨 열쇠',img:'art/item_key_dark.webp',d:'녹슨 옛날 열쇠. 꼬리표에 희미하게 「암실」이라고 적혀 있다.'},
-  journal:{n:'일지 1쪽',img:'art/item_journal.webp',d:'',read:'J1'},
-  filter:{n:'색 필터',img:'art/item_filter.webp',d:'빨강·초록·파랑 필터 세 장. 빛에 대면 그 색의 빛만 지나간다.'},
-  fork:{n:'소리굽쇠',img:'art/item_fork.webp',d:'소리굽쇠와 고무망치. 두드리면 맑은 소리가 오래 울린다.'},
-  mirror:{n:'거울 조각',img:'art/item_mirror.webp',d:'손바닥만 한 깨진 거울 조각. 비친 내 눈이 한 박자 늦게 깜빡인 것 같다.'},
-  pass:{n:'방송실 출입증',img:'art/item_pass_broadcast.webp',d:'목걸이 출입증. 앞면은 비어 있다. 뒷면에 손톱으로 긁은 글씨 「방송실」.'},
-  journal2:{n:'일지 2쪽',img:'art/item_journal.webp',d:'',read:'J2'},
-  tape:{n:'카세트테이프',img:'art/item_tape.webp',d:'라벨이 누렇게 바랜 카세트테이프. 아무것도 적혀 있지 않다. 테이프가 조금 감겨 있다. 누가 마지막에 들었을까.'},
-  key_green:{n:'온실 열쇠',img:'art/item_key_green.webp',d:'작은 열쇠. 꼬리표에 「온실」이라고 희미하게 적혀 있다.'},
-  key_nurse:{n:'보건실 열쇠',img:'art/item_key_nurse.webp',d:'흰 끈이 묶인 둥근 열쇠. 꼬리표에 「보건실」이라고 희미하게 적혀 있다.'},
-  stethoscope:{n:'청진기',img:'art/item_stethoscope.webp',d:'차가운 청진기. 귀에 꽂으면 아주 작은 소리까지 들린다. 몸속 소리라든가.'},
-  key_prep:{n:'준비실 열쇠',img:'art/item_key_prep.webp',d:'작은 쇠 열쇠. 검은 끈 꼬리표에 「과학준비실」이라고 희미하게 적혀 있다.'},
-  heart:{n:'심장 부품',img:'art/item_heart.webp',d:'인체 모형의 심장 부품. 손에 쥐면… 아주 약하게 쿵, 하고 울린다.'},
-  lung:{n:'폐 부품',img:'art/item_lung.webp',d:'인체 모형의 허파 부품. 표면이 오돌토돌하다. 차갑다.'},
-  stomach:{n:'위 부품',img:'art/item_stomach.webp',d:'인체 모형의 위 부품. 안쪽에서 꾸르륵 소리가 난 것 같다.'},
-  liver:{n:'간 부품',img:'art/item_liver.webp',d:'인체 모형의 간 부품. 묵직하다. 아래쪽에 쓸개가 붙어 있던 자국이 있다.'},
+  battery:{n:'건전지',img:'item_battery.webp',d:'원통형 건전지. 아직 힘이 남아 있을까? 어딘가 넣을 곳이 있을 것 같다.'},
+  bulb:{n:'꼬마전구',img:'item_bulb.webp',d:'끼우개에 꽂힌 꼬마전구. 필라멘트는 멀쩡하다.'},
+  compass:{n:'나침반',img:'item_compass.webp',d:'오래된 나침반. 바늘이 북쪽이 아니라 자꾸 이상한 쪽으로 떨린다. 근처에 자석이 있는 걸까.'},
+  coil:{n:'코일',img:'item_coil.webp',d:'쇠못에 구리선을 감은 코일. 전류가 흐르면 주위에 자기장이 생긴다.'},
+  flashlight:{n:'손전등',img:'item_flashlight.webp',d:'작은 손전등. 켜진다. 다행이다.'},
+  key_dark:{n:'녹슨 열쇠',img:'item_key_dark.webp',d:'녹슨 옛날 열쇠. 꼬리표에 희미하게 「암실」이라고 적혀 있다.'},
+  journal:{n:'일지 1쪽',img:'item_journal.webp',d:'',read:'J1'},
+  filter:{n:'색 필터',img:'item_filter.webp',d:'빨강·초록·파랑 필터 세 장. 빛에 대면 그 색의 빛만 지나간다.'},
+  fork:{n:'소리굽쇠',img:'item_fork.webp',d:'소리굽쇠와 고무망치. 두드리면 맑은 소리가 오래 울린다.'},
+  mirror:{n:'거울 조각',img:'item_mirror.webp',d:'손바닥만 한 깨진 거울 조각. 비친 내 눈이 한 박자 늦게 깜빡인 것 같다.'},
+  pass:{n:'방송실 출입증',img:'item_pass_broadcast.webp',d:'목걸이 출입증. 앞면은 비어 있다. 뒷면에 손톱으로 긁은 글씨 「방송실」.'},
+  journal2:{n:'일지 2쪽',img:'item_journal.webp',d:'',read:'J2'},
+  tape:{n:'카세트테이프',img:'item_tape.webp',d:'라벨이 누렇게 바랜 카세트테이프. 아무것도 적혀 있지 않다. 테이프가 조금 감겨 있다. 누가 마지막에 들었을까.'},
+  key_green:{n:'온실 열쇠',img:'item_key_green.webp',d:'작은 열쇠. 꼬리표에 「온실」이라고 희미하게 적혀 있다.'},
+  key_nurse:{n:'보건실 열쇠',img:'item_key_nurse.webp',d:'흰 끈이 묶인 둥근 열쇠. 꼬리표에 「보건실」이라고 희미하게 적혀 있다.'},
+  stethoscope:{n:'청진기',img:'item_stethoscope.webp',d:'차가운 청진기. 귀에 꽂으면 아주 작은 소리까지 들린다. 몸속 소리라든가.'},
+  key_prep:{n:'준비실 열쇠',img:'item_key_prep.webp',d:'작은 쇠 열쇠. 검은 끈 꼬리표에 「과학준비실」이라고 희미하게 적혀 있다.'},
+  heart:{n:'심장 부품',img:'item_heart.webp',d:'인체 모형의 심장 부품. 손에 쥐면… 아주 약하게 쿵, 하고 울린다.'},
+  lung:{n:'폐 부품',img:'item_lung.webp',d:'인체 모형의 허파 부품. 표면이 오돌토돌하다. 차갑다.'},
+  stomach:{n:'위 부품',img:'item_stomach.webp',d:'인체 모형의 위 부품. 안쪽에서 꾸르륵 소리가 난 것 같다.'},
+  liver:{n:'간 부품',img:'item_liver.webp',d:'인체 모형의 간 부품. 묵직하다. 아래쪽에 쓸개가 붙어 있던 자국이 있다.'},
 };
 const WRONG_USE={
   flashlight:['손전등을 비췄다. …아무것도 없다. 아마도.','빛이 닿자 그림자가 움찔한 것 같다. 기분 탓이겠지.'],
@@ -559,15 +559,15 @@ const MAIN_Q=['Q1','Q2','Q3','Q4','Q5','Q6','QD1','QD2','QD3','QD4','QD5','QD6',
 
 /* ── 장면 ── x,y,w,h 는 그림 크기의 % */
 const SC={
-  hall:{name:'4층 복도',img:'art/hall.jpg',spots:[
+  hall:{name:'4층 복도',img:'hall.jpg',spots:[
     {x:47,y:41,w:13,h:26,t:'복도 끝 문',go:'hall_door'},
     {x:37,y:39,w:6.5,h:19,t:'게시판',n:'board_notice'},
     {x:1,y:60,w:23,h:38,t:'신발장',n:'shoes'}]},
-  hall_door:{name:'과학실 앞',img:'art/hall_door.jpg',parent:'hall',spots:[
+  hall_door:{name:'과학실 앞',img:'hall_door.jpg',parent:'hall',spots:[
     {x:20,y:30,w:37,h:68,t:'과학실 문',act:'enterLab',done:()=>S.seen.labIntro},
     {x:47,y:11,w:17,h:17,t:'명패',n:'plate'}],
     extra:()=>`<div class="plate" style="left:51.5%;top:14.5%;font-size:3.1em">과학실</div>`},
-  lab:{name:'과학실',img:()=>S.flags.power?'art/lab_lit.jpg':'art/lab.jpg',spots:[
+  lab:{name:'과학실',img:()=>S.flags.power?'lab_lit.jpg':'lab.jpg',spots:[
     {x:4,y:19,w:16,h:44,t:'배전반',go:()=>S.flags.panelOpen?'panel_open':'panel'},
     {x:29,y:34,w:12,h:62,t:'사물함',go:'locker'},
     {x:48,y:39,w:8.5,h:31,t:'뒷문 (암실)',act:'darkDoor',need:'key_dark',done:()=>S.solved.GATE},
@@ -575,34 +575,34 @@ const SC={
     {x:64,y:56,w:19,h:10,t:'교탁',go:'desk'},
     {x:56,y:77,w:44,h:23,t:'실험대',go:'bench'},
     {x:94,y:27,w:6,h:31,t:'창문',n:'window'}]},
-  panel:{name:'배전반',img:'art/lab_panel_closed.jpg',parent:'lab',spots:[
+  panel:{name:'배전반',img:'lab_panel_closed.jpg',parent:'lab',spots:[
     {x:33,y:10,w:34,h:78,t:'배전반 문',act:'openPanel',done:()=>S.flags.panelOpen}]},
-  panel_open:{name:'배전반',img:'art/lab_panel_open.jpg',parent:'lab',spots:[
+  panel_open:{name:'배전반',img:'lab_panel_open.jpg',parent:'lab',spots:[
     {x:44,y:29,w:20,h:50,t:'차단기',act:'breakers',done:()=>S.flags.power},
     {x:37,y:79,w:31,h:11,t:'엉킨 전선',n:'wires'}]},
-  locker:{name:'사물함',img:'art/lab_locker_open.jpg',parent:'lab',spots:[
+  locker:{name:'사물함',img:'lab_locker_open.jpg',parent:'lab',spots:[
     {x:46,y:16,w:18,h:57,t:'실험복',q:'Q5'},
     {x:42,y:74,w:21,h:24,t:'아래 칸 (깜깜하다)',act:'lockerBottom',need:'flashlight',done:()=>S.flags.lockerLit&&S.taken.journal},
     {x:65,y:5,w:18,h:68,t:'사물함 문 안쪽',n:'lockerDoor'}],
     picks:[{id:'journal',x:47,y:79,w:11,cond:()=>S.flags.lockerLit}],
     extra:()=>S.flags.lockerLit?'':`<div style="position:absolute;left:42%;top:73%;width:22%;height:26%;background:radial-gradient(#000 40%,transparent 75%);pointer-events:none"></div>`},
-  board:{name:'칠판',img:'art/lab_board.jpg',parent:'lab',spots:[
+  board:{name:'칠판',img:'lab_board.jpg',parent:'lab',spots:[
     {x:28,y:8,w:70,h:64,t:'칠판',q:'Q3'},
     {x:69,y:86,w:22,h:12,t:'분필',n:'chalk'},
     {x:46,y:74,w:11,h:13,t:'지우개',n:'eraser'}],
     extra:()=>chalkHTML()},
-  desk:{name:'교탁',img:'art/lab_desk.jpg',parent:'lab',spots:[
+  desk:{name:'교탁',img:'lab_desk.jpg',parent:'lab',spots:[
     {x:20,y:54,w:33,h:31,t:'동아리 기록부',n:'logbook'},
     {x:55,y:58,w:10.5,h:29,t:'출석부',q:'Q6'},
     {x:65.5,y:63,w:21,h:22,t:'휴대폰',n:'phone'}],
     picks:[{id:'compass',x:87,y:74,w:8.5}]},
-  bench:{name:'실험대',img:'art/lab_bench.jpg',parent:'lab',spots:[
+  bench:{name:'실험대',img:'lab_bench.jpg',parent:'lab',spots:[
     {x:28,y:23,w:52,h:32,t:'회로판',act:'circuit',done:()=>S.flags.maze},
     {x:23,y:68,w:45,h:32,t:'아래 서랍',go:'drawerL'},
     {x:70,y:54,w:27,h:34,t:'오른쪽 서랍 (자물쇠)',act:'drawerR',done:()=>S.solved.Q2&&sceneDone('drawerR')}]},
-  drawerL:{name:'아래 서랍',img:'art/lab_drawer_open.jpg',parent:'bench',spots:[],
+  drawerL:{name:'아래 서랍',img:'lab_drawer_open.jpg',parent:'bench',spots:[],
     picks:[{id:'battery',x:28,y:42,w:24},{id:'bulb',x:60,y:30,w:13}]},
-  dark:{name:'암실',img:'art/dark.jpg',torch:true,spots:[
+  dark:{name:'암실',img:'dark.jpg',torch:true,spots:[
     {x:56,y:36,w:23,h:27,t:'벽 거울',go:'dmirror'},
     {x:19,y:27,w:13,h:39,t:'작은 거울장',n:'smallmirror'},
     {x:32,y:12,w:20,h:44,t:'검은 커튼',n:'curtain'},
@@ -611,24 +611,24 @@ const SC={
     {x:41,y:70,w:33,h:30,t:'광학 실험대',q:'QD6'},
     {x:0,y:72,w:20,h:28,t:'어수선한 구석',act:'hidden',done:()=>S.flags.hidden},
     {x:83,y:34,w:17,h:55,t:'철문',go:'ddoor'}]},
-  dmirror:{name:'벽 거울',img:()=>S.solved.QD3?'art/dark_mirror_ghost.jpg':'art/dark_mirror.jpg',parent:'dark',spots:[
+  dmirror:{name:'벽 거울',img:()=>S.solved.QD3?'dark_mirror_ghost.jpg':'dark_mirror.jpg',parent:'dark',spots:[
     {x:14,y:12,w:83,h:86,t:'거울',q:'QD3'},
     {x:53,y:52,w:8,h:19,t:'거울 속 카메라',n:'camera'},
     {x:63,y:46,w:9,h:50,t:'그림자',n:'ghost',cond:()=>S.solved.QD3}]},
-  dshelf:{name:'광학 선반',img:'art/dark_shelf.jpg',parent:'dark',spots:[
+  dshelf:{name:'광학 선반',img:'dark_shelf.jpg',parent:'dark',spots:[
     {x:20,y:46,w:11,h:21,t:'프리즘',q:'QD5'},
     {x:33,y:43,w:10,h:24,t:'렌즈',q:'QD2'},
     {x:43,y:40,w:33,h:25,t:'색 필터',q:'QD1'}]},
-  dbox:{name:'검은 상자',img:'art/dark_box_closed.jpg',parent:'dark',spots:[
+  dbox:{name:'검은 상자',img:'dark_box_closed.jpg',parent:'dark',spots:[
     {x:29,y:37,w:41,h:41,t:'자물쇠 걸린 상자',act:'openBox',done:()=>S.solved.QD4&&sceneDone('dbox_open')}]},
-  dbox_open:{name:'검은 상자 속',img:'art/dark_box_open.jpg',parent:'dark',spots:[],
+  dbox_open:{name:'검은 상자 속',img:'dark_box_open.jpg',parent:'dark',spots:[],
     picks:[{id:'pass',x:25,y:28,w:24},{id:'fork',x:56,y:26,w:17},{id:'journal2',x:40,y:58,w:15}]},
-  ddoor:{name:'철문',img:'art/dark_door.jpg',parent:'dark',spots:[
+  ddoor:{name:'철문',img:'dark_door.jpg',parent:'dark',spots:[
     {x:71,y:26,w:12,h:19,t:'빛 감지기',act:'reflect',done:()=>S.flags.reflect},
     {x:59,y:52,w:16,h:20,t:'손잡이',act:'darkGate',done:()=>S.solved.GATE2},
     {x:34,y:0,w:34,h:31,t:'작은 유리창',n:'doorwin'}],
     extra:()=>S.flags.reflect?'<div class="sensor-on" style="left:77%;top:36%"></div>':''},
-  bc:{name:'방송실',img:'art/broadcast.jpg',spots:[
+  bc:{name:'방송실',img:'broadcast.jpg',spots:[
     {x:27,y:11,w:9,h:20,t:'왼쪽 스피커',go:'bspeaker'},
     {x:76,y:10,w:9,h:20,t:'오른쪽 스피커',n:'rspeaker'},
     {x:38,y:13,w:22,h:40,t:'창문',go:'bwin'},
@@ -639,24 +639,24 @@ const SC={
     {x:28,y:87,w:46,h:13,t:'책상 서랍',go:'bdrawer'},
     {x:95,y:14,w:5,h:45,t:'게시판',n:'board_bc'},
     {x:28,y:31,w:8,h:28,t:'복도로 나가는 문',act:'bcGate',done:()=>S.solved.GATE3}]},
-  bspeaker:{name:'스피커',img:'art/broadcast_speaker.jpg',parent:'bc',spots:[
+  bspeaker:{name:'스피커',img:'broadcast_speaker.jpg',parent:'bc',spots:[
     {x:25,y:7,w:50,h:83,t:'스피커 철망',q:'QB1'},
     {x:39,y:34,w:17,h:28,t:'철망 속 구멍',n:'hole'}]},
-  bmixer:{name:'믹서',img:'art/broadcast_mixer.jpg',parent:'bc',spots:[
+  bmixer:{name:'믹서',img:'broadcast_mixer.jpg',parent:'bc',spots:[
     {x:0,y:28,w:52,h:58,t:'소리 버튼들',act:'simon',done:()=>S.flags.simon},
     {x:55,y:50,w:36,h:48,t:'음량 손잡이',q:'QB2'},
     {x:54,y:33,w:7,h:10,t:'빨간 불',n:'redlight'}]},
-  bdeck:{name:'카세트 플레이어',img:'art/broadcast_deck.jpg',parent:'bc',spots:[
+  bdeck:{name:'카세트 플레이어',img:'broadcast_deck.jpg',parent:'bc',spots:[
     {x:34,y:24,w:41,h:66,t:'카세트 플레이어',act:'deck',need:['battery','tape'],done:()=>S.flags.tapePlayed&&S.solved.QB5}]},
-  bdrawer:{name:'책상 서랍',img:'art/broadcast_drawer_closed.jpg',parent:'bc',spots:[
+  bdrawer:{name:'책상 서랍',img:'broadcast_drawer_closed.jpg',parent:'bc',spots:[
     {x:31,y:37,w:46,h:34,t:'자물쇠 걸린 서랍',act:'bDrawer',done:()=>S.solved.QB4&&sceneDone('bdrawer_open')}]},
-  bdrawer_open:{name:'열린 서랍',img:'art/broadcast_drawer_open.jpg',parent:'bc',spots:[],
+  bdrawer_open:{name:'열린 서랍',img:'broadcast_drawer_open.jpg',parent:'bc',spots:[],
     picks:[{id:'tape',x:28,y:30,w:24},{id:'key_green',x:58,y:42,w:15}]},
-  bwin:{name:'창밖',img:()=>S.flags.tapePlayed?'art/broadcast_window_closer.jpg':'art/broadcast_window.jpg',parent:'bc',spots:[
+  bwin:{name:'창밖',img:()=>S.flags.tapePlayed?'broadcast_window_closer.jpg':'broadcast_window.jpg',parent:'bc',spots:[
     {x:36,y:3,w:40,h:40,t:'밤하늘',q:'QB6'},
     {x:46,y:50,w:8,h:15,t:'그림자',n:'shadow1',cond:()=>!S.flags.tapePlayed},
     {x:59,y:53,w:15,h:43,t:'그림자',n:'shadow2',cond:()=>S.flags.tapePlayed}]},
-  gh:{name:'옥상 온실',img:'art/green.jpg',spots:[
+  gh:{name:'옥상 온실',img:'green.jpg',spots:[
     {x:2,y:40,w:33,h:40,t:'화분 선반',go:'gpots'},
     {x:61,y:41,w:16,h:44,t:'원예 도구함',go:()=>S.flags.cabOpen?'gcab_open':'gcab'},
     {x:88,y:53,w:12,h:22,t:'현미경',go:'gmicro'},
@@ -665,29 +665,29 @@ const SC={
     {x:62,y:84,w:8,h:11,t:'물뿌리개',n:'can'},
     {x:33,y:83,w:6,h:8,t:'깨진 화분',n:'fallenpot'},
     {x:37.5,y:44,w:7,h:24,t:'계단 문',act:'ghGate',done:()=>S.solved.GATE4}]},
-  gpots:{name:'화분 선반',img:()=>S.solved.QG1?'art/green_pots2.jpg':'art/green_pots.jpg',parent:'gh',spots:[
+  gpots:{name:'화분 선반',img:()=>S.solved.QG1?'green_pots2.jpg':'green_pots.jpg',parent:'gh',spots:[
     {x:78,y:58,w:16,h:26,t:'바싹 마른 화분',q:'QG1'},
     {x:51,y:56,w:22,h:22,t:'고개 돌린 화분',q:'QG5',cond:()=>S.solved.QG1},
     {x:4,y:23,w:15,h:70,t:'계단 문',n:'ghdoor'},
     {x:43,y:69,w:8,h:6,t:'모종삽',n:'trowel'},
     {x:58,y:33,w:16,h:15,t:'시든 잎',n:'pots2note',cond:()=>S.solved.QG1}]},
-  gglass:{name:'유리벽',img:'art/green_glass.jpg',parent:'gh',spots:[
+  gglass:{name:'유리벽',img:'green_glass.jpg',parent:'gh',spots:[
     {x:3,y:5,w:48,h:80,t:'김 서린 유리',q:'QG4'},
     {x:53,y:20,w:22,h:50,t:'유리 너머',n:'glassman'},
     {x:94,y:46,w:6,h:15,t:'초록 불빛',n:'greenlight'}]},
-  gcab:{name:'원예 도구함',img:'art/green_cabinet_closed.jpg',parent:'gh',spots:[
+  gcab:{name:'원예 도구함',img:'green_cabinet_closed.jpg',parent:'gh',spots:[
     {x:48,y:49,w:11,h:14,t:'자물쇠',act:'cabLock',done:()=>S.solved.QG6},
     {x:14,y:60,w:12,h:14,t:'흙 포대',n:'soilbag'}]},
-  gcab_open:{name:'열린 도구함',img:'art/green_cabinet_open.jpg',parent:'gh',spots:[
+  gcab_open:{name:'열린 도구함',img:'green_cabinet_open.jpg',parent:'gh',spots:[
     {x:42,y:30,w:34,h:52,t:'칸마다 꽂힌 카드',act:'memory',done:()=>S.flags.memory},
     {x:32,y:30,w:9,h:50,t:'기대 놓은 판자',q:'QG2'},
     {x:78,y:22,w:13,h:60,t:'문 안쪽',n:'cabdoor'}],
     picks:[{id:'key_nurse',x:46,y:60,w:12,cond:()=>S.flags.memory}]},
-  gmicro:{name:'현미경',img:'art/green_micro.jpg',parent:'gh',spots:[
+  gmicro:{name:'현미경',img:'green_micro.jpg',parent:'gh',spots:[
     {x:35,y:4,w:12,h:24,t:'접안렌즈',act:'microView',done:()=>S.solved.QG3},
     {x:41,y:69,w:10,h:11,t:'깨진 반사경',act:'microMirror',need:'mirror',done:()=>S.flags.microLit},
     {x:60,y:80,w:12,h:10,t:'받침유리',n:'slide'}]},
-  nurse:{name:'보건실',img:'art/nurse.jpg',spots:[
+  nurse:{name:'보건실',img:'nurse.jpg',spots:[
     {x:15,y:18,w:32,h:58,t:'커튼 친 침대',go:'nbed'},
     {x:47.5,y:27,w:13,h:22,t:'약품장',go:()=>S.solved.QN4?'ncab_open':'ncab'},
     {x:57,y:51,w:15,h:16,t:'보건 책상',go:'ndesk'},
@@ -695,25 +695,25 @@ const SC={
     {x:83,y:12,w:7,h:38,t:'창문',n:'nwindow'},
     {x:73,y:80,w:14,h:13,t:'체중계',n:'nscale'},
     {x:65.5,y:25,w:9,h:25,t:'뒷문',act:'nGate',done:()=>S.solved.GATE5}]},
-  nbed:{name:'침대',img:()=>S.solved.QN1?'art/nurse_bed_shadow.jpg':'art/nurse_bed.jpg',parent:'nurse',spots:[
+  nbed:{name:'침대',img:()=>S.solved.QN1?'nurse_bed_shadow.jpg':'nurse_bed.jpg',parent:'nurse',spots:[
     {x:48,y:55,w:22,h:38,t:'빈 침대',n:'bedwarm',cond:()=>!S.solved.QN1},
     {x:8,y:5,w:36,h:85,t:'커튼',n:'curtainL',cond:()=>!S.solved.QN1},
     {x:36,y:20,w:30,h:72,t:'커튼 뒤 그림자',act:'shadow',need:'stethoscope',done:()=>S.solved.QN2&&S.solved.QN3,cond:()=>S.solved.QN1}]},
-  ncab:{name:'약품장',img:'art/nurse_cabinet_closed.jpg',parent:'nurse',spots:[
+  ncab:{name:'약품장',img:'nurse_cabinet_closed.jpg',parent:'nurse',spots:[
     {x:57,y:40,w:11,h:30,t:'자물쇠',act:'ncabLock',done:()=>S.solved.QN4},
     {x:38,y:5,w:18,h:40,t:'약병들',n:'labels'}]},
-  ncab_open:{name:'열린 약품장',img:'art/nurse_cabinet_open.jpg',parent:'nurse',spots:[
+  ncab_open:{name:'열린 약품장',img:'nurse_cabinet_open.jpg',parent:'nurse',spots:[
     {x:42,y:18,w:13,h:24,t:'갈색 약병',q:'QN5'}],
     picks:[{id:'key_prep',x:58,y:66,w:14,cond:()=>S.solved.QN5}],
-    extra:()=>'<img src="art/item_bottle.webp" alt="" style="position:absolute;left:44.5%;top:20%;height:21%;pointer-events:none;filter:brightness(.8)">'},
-  ndesk:{name:'보건 책상',img:'art/nurse_desk.jpg',parent:'nurse',spots:[
+    extra:()=>'<img src="item_bottle.webp" alt="" style="position:absolute;left:44.5%;top:20%;height:21%;pointer-events:none;filter:brightness(.8)">'},
+  ndesk:{name:'보건 책상',img:'nurse_desk.jpg',parent:'nurse',spots:[
     {x:60,y:43,w:24,h:25,t:'귀 체온계',q:'QN6'},
     {x:12,y:35,w:47,h:31,t:'기록지',act:'sort',done:()=>S.flags.sort},
     {x:0,y:10,w:21,h:22,t:'수건 더미',n:'towels'}],
     picks:[{id:'stethoscope',x:25,y:70,w:15}]},
-  nposter:{name:'벽 포스터',img:'art/nurse_poster.jpg',parent:'nurse',spots:[
+  nposter:{name:'벽 포스터',img:'nurse_poster.jpg',parent:'nurse',spots:[
     {x:31,y:11,w:37,h:78,t:'호흡 기관 포스터',q:'QN1'}]},
-  prep:{name:'과학준비실',img:()=>S.solved.QP1?'art/prep_moved.jpg':'art/prep.jpg',spots:[
+  prep:{name:'과학준비실',img:()=>S.solved.QP1?'prep_moved.jpg':'prep.jpg',spots:[
     {x:35,y:32,w:27,h:20,t:'표본장',go:'pjars'},
     {x:39.5,y:53,w:12,h:40,t:'인체 모형',go:'pmodel',cond:()=>!S.solved.QP1},
     {x:39.5,y:62,w:12,h:30,t:'빈 받침대',n:'pmodelgone',cond:()=>S.solved.QP1},
@@ -724,23 +724,23 @@ const SC={
     {x:52,y:76,w:14,h:16,t:'상자 더미',n:'pboxes'},
     {x:0,y:55,w:13,h:16,t:'철제 선반',n:'pshelf'},
     {x:15,y:25,w:14,h:48,t:'복도로 나가는 문',act:'pGate',done:()=>S.solved.GATE6}]},
-  pjars:{name:'표본장',img:'art/prep_jars.jpg',parent:'prep',spots:[
+  pjars:{name:'표본장',img:'prep_jars.jpg',parent:'prep',spots:[
     {x:57,y:43,w:8,h:26,t:'누런 액체 병',q:'QP1'},
     {x:37,y:20,w:15,h:18,t:'표본 병들',n:'pjarsother'},
     {x:3,y:12,w:24,h:66,t:'유리문',n:'pglassdoor'}],
     picks:[{id:'lung',x:70,y:72,w:10,cond:()=>S.solved.QP1}]},
-  pmodel:{name:'인체 모형',img:'art/prep_model.jpg',parent:'prep',spots:[
+  pmodel:{name:'인체 모형',img:'prep_model.jpg',parent:'prep',spots:[
     {x:51,y:33,w:16,h:18,t:'텅 빈 가슴',act:'organ',need:['heart','lung'],done:()=>S.flags.p_heart&&S.flags.p_lung},
     {x:51,y:52,w:16,h:28,t:'텅 빈 배',act:'organ',need:['stomach','liver'],done:()=>S.flags.p_stomach&&S.flags.p_liver},
     {x:51,y:4,w:11,h:20,t:'모형의 얼굴',n:'pmodelface'}],
     extra:()=>[['lung',53,34,21],['heart',57.5,37,12],['liver',53.5,53,10],['stomach',57.5,56,12]].filter(([k])=>S.flags['p_'+k])
-      .map(([k,x,y,h])=>`<img src="art/item_${k}.webp" alt="" style="position:absolute;left:${x}%;top:${y}%;height:${h}%;pointer-events:none;filter:brightness(.55) saturate(.8)">`).join('')},
-  pcab:{name:'서랍장',img:'art/prep_cabinet_closed.jpg',parent:'prep',spots:[
+      .map(([k,x,y,h])=>`<img src="item_${k}.webp" alt="" style="position:absolute;left:${x}%;top:${y}%;height:${h}%;pointer-events:none;filter:brightness(.55) saturate(.8)">`).join('')},
+  pcab:{name:'서랍장',img:'prep_cabinet_closed.jpg',parent:'prep',spots:[
     {x:49,y:57,w:9,h:32,t:'자물쇠',act:'pLock',done:()=>S.solved.QP6},
     {x:37,y:2,w:30,h:16,t:'위 서랍들',n:'pdrawers'}]},
-  pcab_open:{name:'열린 서랍',img:'art/prep_cabinet_open.jpg',parent:'prep',spots:[],
+  pcab_open:{name:'열린 서랍',img:'prep_cabinet_open.jpg',parent:'prep',spots:[],
     picks:[{id:'stomach',x:30,y:33,w:19},{id:'liver',x:55,y:40,w:22}]},
-  drawerR:{name:'오른쪽 서랍',img:'art/lab_drawer_open.jpg',parent:'bench',spots:[],
+  drawerR:{name:'오른쪽 서랍',img:'lab_drawer_open.jpg',parent:'bench',spots:[],
     picks:[{id:'key_dark',x:30,y:28,w:19},{id:'coil',x:55,y:42,w:24}]},
 };
 
@@ -967,12 +967,12 @@ function miss(k){
     if(left<=0){clearInterval(lockTimer);lockTimer=null;lk.remove();hideBone()}},1000);
 }
 let boneT;
-function showBone(m){const B=$('#bone');B.classList.remove('laugh');void B.offsetWidth;B.classList.add('laugh');const f=$('#boneFace');f.innerHTML=imgOr('art/skel_peek.png',SKULL);$('#boneSay').textContent=m;$('#bone').classList.add('on');clearTimeout(boneT)}
+function showBone(m){const B=$('#bone');B.classList.remove('laugh');void B.offsetWidth;B.classList.add('laugh');const f=$('#boneFace');f.innerHTML=imgOr('skel_peek.png',SKULL);$('#boneSay').textContent=m;$('#bone').classList.add('on');clearTimeout(boneT)}
 function hideBone(){boneT=setTimeout(()=>$('#bone').classList.remove('on'),200)}
 function doFx(t){
   const fx=$('#fx');
   if(t==='hand'){SND.whisper();const h=document.createElement('div');h.className='hand';h.style.left=(10+Math.random()*70)+'%';h.style.top=(10+Math.random()*50)+'%';
-    h.innerHTML=imgOr('art/fx_handprint.png',`<svg viewBox="0 0 100 120"><g fill="rgba(200,215,225,.55)"><ellipse cx="50" cy="80" rx="26" ry="30"/><rect x="22" y="22" width="11" height="50" rx="5.5"/><rect x="37" y="10" width="11" height="58" rx="5.5"/><rect x="52" y="12" width="11" height="56" rx="5.5"/><rect x="66" y="24" width="10" height="46" rx="5"/><rect x="4" y="58" width="10" height="34" rx="5" transform="rotate(-35 9 75)"/></g></svg>`);
+    h.innerHTML=imgOr('fx_handprint.png',`<svg viewBox="0 0 100 120"><g fill="rgba(200,215,225,.55)"><ellipse cx="50" cy="80" rx="26" ry="30"/><rect x="22" y="22" width="11" height="50" rx="5.5"/><rect x="37" y="10" width="11" height="58" rx="5.5"/><rect x="52" y="12" width="11" height="56" rx="5.5"/><rect x="66" y="24" width="10" height="46" rx="5"/><rect x="4" y="58" width="10" height="34" rx="5" transform="rotate(-35 9 75)"/></g></svg>`);
     fx.appendChild(h);setTimeout(()=>h.remove(),4200)}
   else if(t==='whisper'){SND.whisper();scene.classList.add('flick');setTimeout(()=>scene.classList.remove('flick'),1700)}
   else if(t==='foot'){SND.foot(5)}
@@ -1095,7 +1095,7 @@ function wsShow(o,cb){wsQ.push([o,cb]);if(!wsOn)wsNext()}
 function wsNext(){
   const it=wsQ.shift();if(!it){wsOn=false;$('#ws').classList.remove('on');return}
   wsOn=true;const [o,cb]=it;const box=$('#ws');
-  const who={teacher:{nm:`${TEACHER_CALL} 무전`,av:imgOr('art/teacher_radio.png',RADIO)},bone:{nm:'뼈 선배',av:imgOr('art/skel_peek.png',SKULL)},journal:{nm:'선배의 일지',av:''}}[o.who];
+  const who={teacher:{nm:`${TEACHER_CALL} 무전`,av:imgOr('teacher_radio.png',RADIO)},bone:{nm:'뼈 선배',av:imgOr('skel_peek.png',SKULL)},journal:{nm:'선배의 일지',av:''}}[o.who];
   const d=o.delay??5;
   box.innerHTML=`<div class="wsbox ${o.who}">${o.who==='teacher'?'<div class="static"></div>':''}
     <div class="wshead">${who.av?`<div class="av">${who.av}</div>`:''}<div class="nm">${who.nm}</div></div>
@@ -1403,7 +1403,7 @@ function hiddenGame(){
   const got=new Set();
   open(`<div class="eyebrow">어수선한 구석</div><h2>손전등으로 비춰 찾아라</h2>
     <p style="font-size:15.5px">깜깜한 구석에 실험 도구가 잔뜩 쌓여 있다. 손가락을 움직여 손전등을 비추고, 아래 물건 5개를 찾아 눌러 보자.</p>
-    <div class="hg" id="hg"><img src="art/dark_hidden.jpg" alt=""><div class="torch"></div>
+    <div class="hg" id="hg"><img src="dark_hidden.jpg" alt=""><div class="torch"></div>
       ${T.map((t,i)=>`<button class="hgt" data-i="${i}" style="left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%" aria-label="${t.n}"></button>`).join('')}</div>
     <div class="hglist">${T.map((t,i)=>`<span id="hl${i}">${t.n}</span>`).join('')}</div>
     <div class="row"><button class="go ghost" id="x">그만둔다</button></div>`,true);
@@ -1516,7 +1516,7 @@ function finish(){
   const N=MAIN_Q.length,first=MAIN_Q.filter(k=>S.first[k]).length;
   const stars=first>=N?3:first>=Math.ceil(N*.7)?2:1;
   const sec=Math.round((Date.now()-S.t0)/1000);
-  open(`<img class="endT" src="art/teacher_full.webp" alt="" onerror="this.remove()"><div class="eyebrow">탈출 성공</div><h2>불 꺼진 학교를 빠져나왔다</h2>
+  open(`<img class="endT" src="teacher_full.webp" alt="" onerror="this.remove()"><div class="eyebrow">탈출 성공</div><h2>불 꺼진 학교를 빠져나왔다</h2>
     <div class="scrap">여섯 번째 숫자가 맞물리자 모든 문이 한꺼번에 열린다. 복도 불이 하나씩 켜진다.<br>계단 아래에서 손전등 불빛이 올라온다. "${TEACHER_CALL}이야! 괜찮아?"<br>뒤를 돌아보니 준비실 문틈으로 뼈 선배가 손을 흔들고 있다. 다음 실험 때 또 보자고.</div>
     <div class="stars">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
     <div class="tally"><div>한 번에 맞힌 문제<b>${first} / ${N}</b></div><div>뼈 선배가 웃은 횟수<b>${S.laugh}번</b></div>
@@ -1530,7 +1530,7 @@ function finish(){
 
 /* ═════════ 시작 화면 ═════════ */
 function startScreen(){
-  const st=$('#start');st.style.backgroundImage="url('art/title.jpg')";
+  const st=$('#start');st.style.backgroundImage="url('title.jpg')";
   st.innerHTML=`<div class="sbox"><h1>불 꺼진 과학실의<br>마지막 실험</h1><div class="sub">2학년 과학 방탈출 · 혼자 하는 30분</div>
     <div><button class="go pri" id="startBtn">시작한다</button></div>
     <div class="tip2">소리를 켜면 더 무섭습니다 · 학습지와 연필을 옆에 두세요<br>노란 점을 눌러 살펴보세요</div></div>`;
