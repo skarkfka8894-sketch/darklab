@@ -53,6 +53,30 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .readbar{margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(255,214,102,.08);border:1px dashed rgba(255,214,102,.45);color:#ffe7a3;font-size:15px;text-align:center}
 .readbar b{font-size:18px;margin:0 2px}
 #card.reading .opt,#card.reading .chip,#card.reading .go,#card.reading input{opacity:.55}
+#win{position:fixed;inset:0;z-index:320;background:#000;display:grid;place-items:center;overflow:hidden;text-align:center;cursor:default}
+#win .door{position:absolute;inset:0;display:flex}
+#win .door i{flex:1;background:linear-gradient(90deg,#0d0f14,#1c2230);border:1px solid #2a3142;animation:wDOpenL 1.3s cubic-bezier(.6,0,.2,1) .5s forwards}
+#win .door i+i{animation-name:wDOpenR;background:linear-gradient(270deg,#0d0f14,#1c2230)}
+@keyframes wDOpenL{to{transform:translateX(-102%)}}@keyframes wDOpenR{to{transform:translateX(102%)}}
+#win .light{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 55%,#fff8dc 0,#ffd77a 18%,#7a5a1a 45%,#05060a 75%);opacity:0;animation:wLightIn 1.6s ease-out .7s forwards}
+@keyframes wLightIn{to{opacity:1}}
+#win .flash{position:absolute;inset:0;background:#fff;opacity:0;animation:wFlash .9s ease-out 1.5s}
+@keyframes wFlash{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
+#win .ttl{position:relative;font-family:var(--f-bone);font-size:clamp(64px,13vw,150px);line-height:1;color:#fff;letter-spacing:4px;
+  text-shadow:0 0 20px #ffd34d,0 0 60px #ff9f1c,0 6px 0 #8a4b00;display:flex;gap:.04em;justify-content:center}
+#win .ttl b{display:inline-block;opacity:0;animation:wPop .6s cubic-bezier(.2,1.6,.4,1) forwards,wBounce 1.6s ease-in-out infinite}
+@keyframes wPop{from{opacity:0;transform:scale(3) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes wBounce{50%{transform:translateY(-10px)}}
+#win .sub{position:relative;margin-top:18px;font-family:var(--f-title);font-size:clamp(20px,3vw,30px);color:#2a1a00;background:rgba(255,248,220,.92);padding:8px 22px;border-radius:40px;opacity:0;animation:wFadeUp .6s ease-out 2.9s forwards}
+#win .who{position:relative;margin-top:10px;font-family:var(--f-note);font-size:clamp(18px,2.4vw,24px);color:#3b2600;opacity:0;animation:wFadeUp .6s ease-out 3.4s forwards}
+#win .go{position:relative;margin-top:26px;font-size:20px;padding:14px 34px;opacity:0;animation:wFadeUp .5s ease-out 4.2s forwards;background:#2a1a00;color:#ffe9a8;border:2px solid #ffd34d;border-radius:14px}
+@keyframes wFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#win .cf{position:absolute;top:-20px;width:10px;height:16px;opacity:0;animation:wFall linear forwards}
+@keyframes wFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(115vh) rotate(720deg)}}
+#win .sk{position:absolute;right:3%;bottom:-4%;width:min(24vw,230px);opacity:0;animation:wSkUp .8s cubic-bezier(.2,1.4,.4,1) 3.8s forwards}
+#win .gr{position:absolute;left:3%;bottom:-2%;width:min(26vw,250px);opacity:0;animation:wSkUp .8s cubic-bezier(.2,1.4,.4,1) 3.6s forwards}
+@keyframes wSkUp{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#win *{animation-duration:.01s!important;animation-iteration-count:1!important}}
 #scare{position:fixed;inset:0;z-index:300;background-color:#000;background-repeat:no-repeat;
   animation:scareIn .12s ease-out both;filter:contrast(1.5) saturate(.5) brightness(1.25)}
 #scare::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,transparent 30%,rgba(120,0,0,.65));mix-blend-mode:multiply}
@@ -800,6 +824,7 @@ const SND={on:true,ctx:null,
   heart(){for(let i=0;i<3;i++){this.tone(55,.16,{vol:.25,delay:i*.8});this.tone(50,.16,{vol:.18,delay:i*.8+.22})}},
   radio(){this.noise(.5,.05,2400,{type:'bandpass',q:1.5});this.tone(1200,.06,{vol:.03,delay:.45})},
   chalk(){for(let i=0;i<9;i++)this.noise(.07,.05,3500,{type:'bandpass',q:4,delay:i*.12+Math.random()*.05})},
+  fanfare(){[[523,0,.18],[659,.16,.18],[784,.32,.18],[1047,.5,.6],[784,.95,.14],[1047,1.1,.9]].forEach(([f,d,l])=>{this.tone(f,l,{type:'triangle',vol:.12,delay:d});this.tone(f/2,l,{type:'square',vol:.03,delay:d})});this.noise(1.2,.08,6000,{type:'highpass',delay:1.1,env:1})},
   laugh(){[0,.13,.26,.39].forEach((d,i)=>this.tone(300-i*20,.09,{type:'square',vol:.025,delay:d}))},
 };
 
@@ -1567,6 +1592,23 @@ function onEnter(id){
 /* ═════════ 방 끝 ═════════ */
 function finish(){
   SND.unlock();fillSlot(5,'8');
+  const w=document.createElement('div');w.id='win';
+  const word='탈출 성공!';
+  w.innerHTML=`<div class="light"></div><div class="flash"></div><div class="door"><i></i><i></i></div>
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:0 20px">
+    <div class="ttl">${[...word].map((c,i)=>`<b style="animation-delay:${1.6+i*.12}s,${2.4+i*.12}s">${c===' '?'&nbsp;':c}</b>`).join('')}</div>
+    <div class="sub">불 꺼진 과학실에서 무사히 빠져나왔다!</div>
+    <div class="who">여섯 개의 방, 여섯 개의 숫자를 모두 찾아냈어요</div>
+    <button class="go" id="winGo">결과 보기</button></div>
+    <img class="gr" src="teacher_full.webp" alt="" onerror="this.remove()"><img class="sk" src="skel_peek.png" alt="" onerror="this.remove()">`;
+  const cols=['#ffd34d','#ff6b6b','#7dffb0','#6bc6ff','#ffffff','#ff9f1c'];
+  for(let i=0;i<70;i++){const c=document.createElement('span');c.className='cf';
+    c.style.cssText=`left:${Math.random()*100}%;background:${cols[i%6]};animation-duration:${2.6+Math.random()*2.4}s;animation-delay:${1.6+Math.random()*2.2}s;border-radius:${i%3?2:50}%`;w.appendChild(c)}
+  document.body.appendChild(w);
+  SND.creak();setTimeout(()=>SND.fanfare(),1500);
+  $('#winGo').onclick=()=>{SND.tap();w.style.transition='opacity .5s';w.style.opacity=0;setTimeout(()=>w.remove(),500);showResult()};
+}
+function showResult(){
   const N=MAIN_Q.length,first=MAIN_Q.filter(k=>S.first[k]).length;
   const stars=first>=N?3:first>=Math.ceil(N*.7)?2:1;
   const sec=Math.round((Date.now()-S.t0)/1000);
