@@ -50,6 +50,25 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .pick img{width:100%;display:block}
 #card .endT{float:right;width:34%;max-width:220px;margin:-6px -6px 6px 12px;filter:drop-shadow(0 0 18px rgba(255,236,170,.25));animation:endRise 1.4s cubic-bezier(.2,1.2,.4,1) both,talk 2.4s ease-in-out 1.4s infinite;transform-origin:50% 100%}
 @keyframes endRise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.readbar{margin-top:12px;padding:9px 12px;border-radius:10px;background:rgba(255,214,102,.08);border:1px dashed rgba(255,214,102,.45);color:#ffe7a3;font-size:15px;text-align:center}
+.readbar b{font-size:18px;margin:0 2px}
+#card.reading .opt,#card.reading .chip,#card.reading .go,#card.reading input{opacity:.55}
+#scare{position:fixed;inset:0;z-index:300;background-color:#000;background-repeat:no-repeat;
+  animation:scareIn .12s ease-out both;filter:contrast(1.5) saturate(.5) brightness(1.25)}
+#scare::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,transparent 30%,rgba(120,0,0,.65));mix-blend-mode:multiply}
+#scare.out{animation:scareOut .5s ease-in forwards}
+@keyframes scareIn{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes scareOut{to{opacity:0;transform:scale(1.15)}}
+body.shake #app,body.shake #frame{animation:shk .08s linear 10}
+@keyframes shk{0%{transform:translate(0,0)}25%{transform:translate(-9px,5px)}50%{transform:translate(8px,-6px)}75%{transform:translate(-6px,-4px)}100%{transform:translate(0,0)}}
+#start .sbox.slide{max-width:660px;text-align:left;background:rgba(8,12,20,.86);padding:24px 30px;border-radius:16px;border:1px solid #2d3d57}
+.slide h2{text-align:center;margin:0 0 4px}.slide .pg{text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+#start .slide p{font-size:17px;line-height:1.8;margin:8px 0;text-align:left}
+.slide .route{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.slide .route span{padding:4px 10px;border-radius:999px;background:#13203a;border:1px solid #2d3d57;font-size:14px}
+.slide .who{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;margin:10px 0}
+.slide .who img{width:72px;height:72px;object-fit:contain;border-radius:12px;background:#0b1220}
+.slide .go{display:block;margin:16px auto 0}
 @keyframes bob{50%{transform:translateY(-3%)}}
 #back{position:absolute;left:1.2%;bottom:2%;z-index:4;background:rgba(5,9,15,.8);border:1px solid #2d3d57;border-radius:30px;padding:.5em 1.1em;font-size:1.35em;color:#cfd9e8}
 .chalk{position:absolute;z-index:1;font-family:var(--f-chalk);color:rgba(240,246,240,.86);text-shadow:0 0 .08em rgba(255,255,255,.5);pointer-events:none;line-height:1.05}
@@ -237,6 +256,14 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 
 /* 시작 화면 */
 #start{position:fixed;inset:0;z-index:90;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:16px}
+#start .sbox.howto{max-width:660px;text-align:left;background:rgba(8,12,20,.85);padding:22px 28px;border-radius:16px;border:1px solid #2d3d57}
+#start .howto .steps li{text-align:left}
+.howto h2{text-align:center;margin:0 0 12px}
+.steps{margin:0 0 18px;padding-left:22px;line-height:1.7;font-size:16.5px}
+.steps li{margin:6px 0}
+.dotx{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.3);margin-right:6px;vertical-align:-1px}
+.dotx.off{background:#8a8f98;box-shadow:0 0 0 3px rgba(138,143,152,.25)}
+.howto .go{display:block;margin:0 auto}
 #start::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.82) 70%)}
 .sbox{position:relative;width:min(560px,100%);text-align:center}
 .sbox h1{font-family:var(--f-title);font-weight:400;font-size:clamp(30px,6vw,50px);line-height:1.25;margin:0 0 8px;color:#f0e6cc;text-shadow:0 4px 30px #000}
@@ -286,6 +313,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 const NAMES = ['연우','현우','영준','유정','채민','시현','태유','민규','지우','태현','승현','승연'];
 const TEACHER = '남가람';
 const TEACHER_CALL = '가람쌤';
+/* 깜짝 놀래키기(점프 스케어): 끄려면 false */
+const JUMPSCARE = true;
 /* ═════════════════════════════════════════════ */
 
 const $=s=>document.querySelector(s);
@@ -757,6 +786,7 @@ const SND={on:true,ctx:null,
     if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);if(o.q)f.Q.value=o.q;
     const g=c.createGain();g.gain.value=vol||.05;s.connect(f).connect(g).connect(c.destination);s.start(t)},
   tap(){this.tone(520,.06,{vol:.03})},
+  scream(){this.noise(.9,.5,2600,{type:'bandpass',to:900,q:2});this.tone(880,.8,{type:'sawtooth',vol:.18,to:220});this.tone(1240,.7,{type:'square',vol:.07,to:300});this.slam()},
   step(){this.noise(.12,.12,300,{env:2});this.noise(.12,.1,280,{env:2,delay:.28})},
   creak(){this.noise(.9,.06,500,{type:'bandpass',to:1400,q:9});this.tone(90,.8,{type:'sawtooth',vol:.015,to:140})},
   slam(){this.noise(.4,.5,180,{env:3});this.tone(55,.4,{vol:.2,to:35})},
@@ -871,13 +901,23 @@ function itemView(k){
 }
 
 /* ═════════ 대화 상자 ═════════ */
-function open(html,wide){card.classList.toggle('wide',!!wide);card.innerHTML=html;veil.classList.add('on');card.scrollTop=0}
+function open(html,wide){clearInterval(card._rt);card.classList.remove('reading');card.classList.toggle('wide',!!wide);card.innerHTML=html;veil.classList.add('on');card.scrollTop=0}
+/* 글이 나오면 5초 동안 읽기만 (버튼 잠금) */
+const READ_SEC=(window.__READSEC??5);
+function readHold(sec=READ_SEC){
+  if(sec<=0)return;
+  const els=[...card.querySelectorAll('button,input')].filter(e=>!e.disabled);
+  els.forEach(e=>e.disabled=true);card.classList.add('reading');
+  const bar=document.createElement('div');bar.className='readbar';bar.innerHTML=`📖 천천히 읽는 시간 <b>${sec}</b>초`;card.appendChild(bar);
+  let left=sec;card._rt=setInterval(()=>{left--;const b=bar.querySelector('b');if(b)b.textContent=left;
+    if(left<=0){clearInterval(card._rt);els.forEach(e=>e.disabled=false);bar.remove();card.classList.remove('reading')}},1000);
+}
 function close(){veil.classList.remove('on');render()}
 function say(t,ok){const e=$('#say');if(e){e.textContent=t;e.className='say '+(ok?'ok':'no')}}
 let tT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2600)}
-function story(title,html,btn='계속',cb){open(`<div class="eyebrow">${SC[S.scene].name}</div><h2>${title}</h2>${html}<div class="row"><button class="go pri" id="x">${btn}</button></div>`);$('#x').onclick=()=>{close();cb&&cb()}}
+function story(title,html,btn='계속',cb){open(`<div class="eyebrow">${SC[S.scene].name}</div><h2>${title}</h2>${html}<div class="row"><button class="go pri" id="x">${btn}</button></div>`);$('#x').onclick=()=>{close();cb&&cb()};readHold()}
 function readNote(k){S.read[k]=1;SND.noise(.25,.05,1500,{type:'bandpass'});const n=NOTE[k]();
-  open(`<div class="eyebrow">살펴본다</div><h2>${n.t}</h2>${n.html||`<div class="scrap">${n.s}</div>`}<div class="row"><button class="go ghost" id="x">그만 본다</button></div>`);$('#x').onclick=close}
+  open(`<div class="eyebrow">살펴본다</div><h2>${n.t}</h2>${n.html||`<div class="scrap">${n.s}</div>`}<div class="row"><button class="go ghost" id="x">그만 본다</button></div>`);$('#x').onclick=close;readHold()}
 
 /* ═════════ 문제 ═════════ */
 let lockTimer=null;
@@ -900,6 +940,7 @@ function quiz(k,after){
     <div class="ans" id="ans">${body}</div><div class="say" id="say"></div>
     <div class="row"><button class="hintbtn" id="hb">${shown>=q.h.length?'힌트를 다 봤다':'힌트 받기 (환기구 미로)'}</button><button class="go ghost" id="x" style="margin-left:auto">돌아간다</button></div>
     <div id="hints">${q.h.slice(0,shown).map((h,i)=>`<div class="hint"><b>${TEACHER_CALL} 무전 · 힌트 ${i+1}</b>${h}</div>`).join('')}</div>`);
+  readHold();
   $('#x').onclick=()=>{if(lockTimer)return;close()};
   if(shown>=q.h.length)$('#hb').disabled=true;
   $('#hb').onclick=()=>{if(lockTimer||shown>=q.h.length)return;hintMaze(k,after)};
@@ -941,7 +982,7 @@ function solve(k,after){
   render();veil.classList.add('on');
 }
 
-/* ── 틀렸을 때: 5초씩 늘어나는 기다림 + 뼈 선배 / 으스스한 일 ── */
+/* ── 틀렸을 때: 5→10→15초(그 뒤 계속 15초) 기다림 + 뼈 선배 / 으스스한 일 ── */
 const MOCK=[
   [()=>'찍었지? 다 봤어 ㅋ',()=>'음~ 그건 아니지~',()=>'문제 다시 읽어 봐~ 천천히~',()=>'보기를 다 눌러 볼 생각이었지?'],
   [()=>'이 속도면 졸업 전엔 나가겠네~',()=>'나도 그렇게 찍다가 뼈만 남았어.',()=>`${josa(F(1),'은는')} 이거 한 번에 맞혔는데?`,()=>'천천히. 문제는 도망 안 가.'],
@@ -954,7 +995,7 @@ const SPOOK=[
 ];
 function miss(k){
   S.wrongs[k]=(S.wrongs[k]||0)+1;SND.bad();
-  const lv=Math.min(S.wrongs[k],3)-1, secs=5;
+  const lv=Math.min(S.wrongs[k],3)-1, secs=5*Math.min(S.wrongs[k],3);
   const mock=Math.random()<.5;
   const ans=$('#ans');if(!ans)return;
   const lk=document.createElement('div');lk.className='lock';
@@ -969,6 +1010,14 @@ function miss(k){
 let boneT;
 function showBone(m){const B=$('#bone');B.classList.remove('laugh');void B.offsetWidth;B.classList.add('laugh');const f=$('#boneFace');f.innerHTML=imgOr('skel_peek.png',SKULL);$('#boneSay').textContent=m;$('#bone').classList.add('on');clearTimeout(boneT)}
 function hideBone(){boneT=setTimeout(()=>$('#bone').classList.remove('on'),200)}
+function jumpScare(o){
+  const z=document.createElement('div');z.id='scare';
+  z.style.backgroundImage=`url('${o.img}')`;z.style.backgroundSize=o.size||'cover';z.style.backgroundPosition=o.pos||'center';
+  document.body.appendChild(z);
+  SND.scream();document.body.classList.add('shake');
+  setTimeout(()=>z.classList.add('out'),750);
+  setTimeout(()=>{z.remove();document.body.classList.remove('shake');story(o.t,`<div class="scrap">${o.s}</div>`,o.btn||'숨을 고른다')},1250);
+}
 function doFx(t){
   const fx=$('#fx');
   if(t==='hand'){SND.whisper();const h=document.createElement('div');h.className='hand';h.style.left=(10+Math.random()*70)+'%';h.style.top=(10+Math.random()*50)+'%';
@@ -1096,7 +1145,7 @@ function wsNext(){
   const it=wsQ.shift();if(!it){wsOn=false;$('#ws').classList.remove('on');return}
   wsOn=true;const [o,cb]=it;const box=$('#ws');
   const who={teacher:{nm:`${TEACHER_CALL} 무전`,av:imgOr('teacher_radio.png',RADIO)},bone:{nm:'뼈 선배',av:imgOr('skel_peek.png',SKULL)},journal:{nm:'선배의 일지',av:''}}[o.who];
-  const d=o.delay??5;
+  const d=o.delay??(window.__READSEC===0?0:(o.slot?10:5));
   box.innerHTML=`<div class="wsbox ${o.who}">${o.who==='teacher'?'<div class="static"></div>':''}
     <div class="wshead">${who.av?`<div class="av">${who.av}</div>`:''}<div class="nm">${who.nm}</div></div>
     <div class="wstext">${o.text}</div>${o.slot?`<div class="wsslot">📝 <b>학습지 ${typeof o.slot.n==='number'?o.slot.n+'번':o.slot.n} 칸</b> — ${o.slot.t}</div>`:''}
@@ -1470,6 +1519,9 @@ function wireMaze(){
   }});
 }
 const AFTER={
+  QN3:()=>{if(!JUMPSCARE||S.seen.scare2)return;S.seen.scare2=1;SND.heart();toast('숨소리가… 멈췄다.');
+    setTimeout(()=>jumpScare({img:'nurse_bed_shadow.jpg',size:'250% auto',pos:'45.8% 21.7%',
+      t:'커튼이 확 젖혀졌다',s:'그림자가 커튼을 뚫고 나를 덮쳤다… 고 생각했다.<br>다시 보니 커튼은 그대로 닫혀 있다. 그런데 그 뒤의 그림자가 <b>이쪽으로 고개를 돌리고</b> 있다.'}),1800)},
   QP1:()=>{SND.creak();toast('뒤에서 무언가 바닥을 끄는 소리… 스윽.')},
   QP4:()=>wsShow({who:'teacher',text:`치익… 심장이 뛰기 시작했구나. 심장은 <b>심방 2개, 심실 2개</b>로 이루어져 있어.<br>좌심실에서 나간 혈액이 온몸을 돌고 우심방으로 돌아오지.`,slot:{n:17,t:'심장의 방 수 (심방 + 심실)'}}),
   QN1:()=>{SND.whisper();wsShow({who:'journal',text:'포스터 속 허파를 세어 봐.<br>왼쪽, 오른쪽… 그리고 커튼 쪽을 봐.',slot:{n:14,t:'포스터 속 허파의 개수'}})},
@@ -1487,6 +1539,8 @@ const AFTER={
   Q5:()=>toast('주머니 속에 손전등이 있었다. 가방을 눌러 손에 들 수 있다.'),
 };
 function onEnter(id){
+  if(JUMPSCARE&&id==='prep'&&S.solved.QP1&&!S.seen.scare){S.seen.scare=1;setTimeout(()=>jumpScare({img:'scare_model.jpg',
+    t:'…방금 뭐였지?',s:'눈앞에 인체 모형의 얼굴이 있었다. 눈을 번쩍 뜨고.<br>정신을 차리고 보니 인체 모형은 <b>서랍장 옆</b>에 서 있다. 아까는 방 한가운데 있었는데.<br>모형의 눈이 이쪽을 보고 있다.'}),1600)}
   if(id==='prep'&&!S.seen.prepIntro){S.seen.prepIntro=1;SND.whisper();
     setTimeout(()=>wsShow({who:'teacher',text:`치익… 과학준비실이구나. ${TEACHER_CALL}야. 여기가 마지막 방이야.<br>복도 문만 열면 밖으로 나올 수 있어. 방 이름이랑 목표부터 적자.`,
       slot:{n:16,t:'방 이름: 과학준비실 / 목표: 인체 모형을 되살리고 마지막 문 열기'}}),700)}
@@ -1534,7 +1588,48 @@ function startScreen(){
   st.innerHTML=`<div class="sbox"><h1>불 꺼진 과학실의<br>마지막 실험</h1><div class="sub">2학년 과학 방탈출 · 혼자 하는 30분</div>
     <div><button class="go pri" id="startBtn">시작한다</button></div>
     <div class="tip2">소리를 켜면 더 무섭습니다 · 학습지와 연필을 옆에 두세요<br>노란 점을 눌러 살펴보세요</div></div>`;
-  $('#startBtn').onclick=()=>{
+  $('#startBtn').onclick=()=>{SND.ac();SND.tap();introSlides(st,0)};
+}
+/* 시작 전 이야기 슬라이드 (배경 → 목표 → 도와줄 사람) */
+const SLIDES=[
+  {t:'그날 밤',h:`<p>6교시가 끝나고 집에 가던 길, <b>휴대폰을 과학실에 두고 온 걸</b> 알았다.</p>
+    <p>해가 진 학교에 혼자 들어가 4층으로 올라간 순간, <b>모든 불이 꺼지고</b> 등 뒤에서 철컥, 문이 잠겼다.</p>
+    <p>이 학교에는 오래전 과학실에서 마지막 실험을 하다 사라진 <b>과학반 선배</b> 이야기가 전해진다.</p>`},
+  {t:'탈출 목표',h:`<p>학교 밖으로 나가려면 <b>여섯 개의 방</b>을 차례로 지나야 한다.</p>
+    <div class="route"><span>① 과학실</span><span>② 암실</span><span>③ 방송실</span><span>④ 옥상 온실</span><span>⑤ 보건실</span><span>⑥ 과학준비실</span></div>
+    <p>방마다 <b>과학 문제</b>를 풀고 문을 열면 <b>비밀번호 숫자 하나</b>를 얻는다.</p>
+    <p>숫자 <b>6개</b>를 모두 모으면 탈출 성공!</p>`},
+  {t:'나를 도와줄 것',h:`<div class="who"><img src="teacher_radio.png" alt=""><div><b>가람쌤 (무전)</b><br>학교 밖에서 무전으로 힌트를 보내 준다.</div></div>
+    <div class="who"><img src="skel_peek.png" alt=""><div><b>뼈 선배</b><br>과학실 해골 표본. 문제를 틀리면 놀리러 나타난다.</div></div>
+    <div class="who"><div style="font-size:44px;text-align:center">📝</div><div><b>학습지</b><br>단서를 적어 두는 곳. 적지 않으면 비밀번호를 계산할 수 없다!</div></div>`},
+];
+const SLIDE_SEC=(window.__READSEC??5);
+function introSlides(st,i){
+  if(i>=SLIDES.length)return howTo(st);
+  const sl=SLIDES[i];
+  st.innerHTML=`<div class="sbox slide"><h2>${sl.t}</h2><div class="pg">${i+1} / ${SLIDES.length}</div>${sl.h}
+    <button class="go pri" id="nx" disabled>${i<SLIDES.length-1?'다음':'탐험 방법 보기'} ▶ <span id="nxN">(${SLIDE_SEC})</span></button></div>`;
+  const b=$('#nx');let n=SLIDE_SEC;
+  const done=()=>{b.disabled=false;const e=$('#nxN');if(e)e.remove()};
+  if(n<=0)done();else{const t=setInterval(()=>{n--;const e=$('#nxN');if(e)e.textContent=`(${n})`;if(n<=0){clearInterval(t);done()}},1000)}
+  b.onclick=()=>{SND.tap();introSlides(st,i+1)};
+}
+/* 시작 전 '탐험 방법' 한 쪽 */
+function howTo(st){
+  st.innerHTML=`<div class="sbox howto"><h2>탐험 방법</h2>
+    <ol class="steps">
+      <li><span class="dotx"></span><b>노란 점</b>을 누르면 살펴보거나 과제를 풀 수 있어요.</li>
+      <li><span class="dotx off"></span>과제를 해결하면 노란 점이 <b>회색으로 꺼져요</b>. 노란 점을 모두 끄면 문을 열 수 있어요.</li>
+      <li>📝 <b>학습지 알림</b>이 뜨면 번호 칸에 적어요. 적은 내용으로 <b>문 비밀번호</b>를 직접 계산해요.</li>
+      <li>🎒 주운 물건은 아래 <b>가방</b>에 들어가요. 물건을 누르고 <b>손에 든다</b> → 쓸 곳을 누르면 사용!</li>
+      <li>📡 막히면 <b>힌트 받기</b>를 눌러요. 미로 게임을 풀면 가람쌤이 무전으로 힌트를 줘요.</li>
+      <li>⏳ 글은 <b>5초 동안</b> 천천히 읽어요. 틀리면 <b>5초 → 10초 → 15초</b> 기다려야 해요.</li>
+    </ol>
+    <div><button class="go pri" id="goBtn" disabled>다 읽었어요 · 탐험 시작 (<span id="goN">20</span>)</button></div></div>`;
+  let n=(window.__READSEC??20);const b=$('#goBtn');const goN=$('#goN');if(goN)goN.textContent=n;
+  if(n<=0){b.disabled=false;b.textContent='다 읽었어요 · 탐험 시작'}
+  else{const t=setInterval(()=>{n--;const e=$('#goN');if(e)e.textContent=n;if(n<=0){clearInterval(t);b.disabled=false;b.textContent='다 읽었어요 · 탐험 시작'}},1000)}
+  b.onclick=()=>{
     S.F=shuffle(NAMES);S.t0=Date.now();
     SND.ac();SND.step();
     st.style.transition='opacity .8s';st.style.opacity=0;setTimeout(()=>st.remove(),800);
